@@ -1,9 +1,11 @@
 package com.example.event
 
-val concurrentUserChannel = HashSetChannel<ConcurrentUserEvent>()
+import kotlinx.coroutines.channels.Channel
 
-class ConcurrentUserEventPublisher: EventPublisher<ConcurrentUserEvent> {
+class ConcurrentUserEventPublisher(
+    private val channel: Channel<ConcurrentUserEvent>,
+) : EventPublisher<ConcurrentUserEvent> {
     override suspend fun registerEvent(event: ConcurrentUserEvent) {
-        concurrentUserChannel.send(event)
+        channel.send(event)
     }
 }

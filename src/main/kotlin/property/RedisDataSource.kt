@@ -14,13 +14,13 @@ data class RedisDataSource(
         ) =
             with(config) {
                 RedisDataSource(
-                    host = propertyOrNull(DEFAULT_REDIS_URL_KEY)?.getString() ?: DEFAULT_REDIS_HOST,
+                    host = propertyOrNull(DEFAULT_REDIS_HOST_KEY)?.getString() ?: DEFAULT_REDIS_HOST,
                     port = propertyOrNull(DEFAULT_REDIS_PORT_KEY)?.getString()?.toInt() ?: DEFAULT_REDIS_PORT,
-                    password = propertyOrNull(DEFAULT_REDIS_PASSWORD_KEY)?.getString() ,
+                    password = propertyOrNull(DEFAULT_REDIS_PASSWORD_KEY)?.getString(),
                 )
             }
 
-        const val DEFAULT_REDIS_URL_KEY = "ktor.redis.url"
+        const val DEFAULT_REDIS_HOST_KEY = "ktor.redis.host"
         const val DEFAULT_REDIS_PORT_KEY = "ktor.redis.port"
         const val DEFAULT_REDIS_PASSWORD_KEY = "ktor.redis.password"
         const val DEFAULT_REDIS_HOST = "localhost"

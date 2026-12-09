@@ -5,6 +5,7 @@ import com.example.external.WriteRedisService
 import com.example.property.RedisDataSource
 import io.ktor.server.application.*
 import io.lettuce.core.RedisClient
+import io.lettuce.core.RedisURI
 import io.lettuce.core.api.StatefulRedisConnection
 import io.lettuce.core.api.async.RedisAsyncCommands
 import org.koin.dsl.module
@@ -15,7 +16,12 @@ lateinit var redisAsyncCommands: RedisAsyncCommands<String, String>
 
 fun Application.configureRedis() {
     val redisDataSource = RedisDataSource.of(environment.config)
-    redisClient = RedisClient.create("redis://${redisDataSource.host}:${redisDataSource.port}")
+    val redisUri = RedisURI.builder()
+        .withHost(redisDataSource.host)
+        .withPort(redisDataSource.port)
+        .apply { redisDataSource.password?.let { withPassword(it.toCharArray()) } }
+        .build()
+    redisClient = RedisClient.create(redisUri)
     redisConnection = redisClient.connect()
     redisAsyncCommands = redisConnection.async()
 }

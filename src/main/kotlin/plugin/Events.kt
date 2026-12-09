@@ -1,60 +1,32 @@
 package com.example.plugin
 
 import com.example.event.ConcurrentUserEvent
-import com.example.event.HashSetChannel
 import com.example.external.ReadRedisService
-import com.example.model.currentSseConnections
 import com.example.model.currentSocketConnections
+import com.example.model.currentSseConnections
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.ktor.server.application.*
-import io.ktor.util.*
-import io.ktor.websocket.*
-import kotlinx.coroutines.channels.ClosedSendChannelException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 import org.koin.ktor.ext.inject
 
-val ConcurrentUserChannelKey =
-    AttributeKey<HashSetChannel<ConcurrentUserEvent>>("ConcurrentUserChannel")
-
-fun Application.configureEvent() {
-    val channel = HashSetChannel<ConcurrentUserEvent>()
-    attributes.put(ConcurrentUserChannelKey, channel)
-}
-
 fun Application.configureEventConsumer() {
-    val channel = attributes[ConcurrentUserChannelKey]
+    val channel by inject<Channel<ConcurrentUserEvent>>()
     val readRedisService by inject<ReadRedisService>()
     val logger = KotlinLogging.logger {}
 
     launch {
         for (event in channel) {
-            val concurrentUserCount = readRedisService.get(event.key)?.toLong() ?: 0
-            currentSocketConnections.forEach { connection ->
-                launch {
-                    try {
-                        connection.session.send(
-                            Frame.Text("concurrentUserCount: $concurrentUserCount")
-                        )
-                    } catch (e: ClosedSendChannelException) {
-                        logger.info { "session id: [${connection.sessionId}]이(가) 연결을 종료했습니다." }
-                        currentSocketConnections.remove(connection)
-                    } catch (e: Exception) {
-                        logger.error(e) { "session id: [${connection.sessionId}]에 메시지 전송 실패" }
-                    }
-                }
-            }
-
-            currentSseConnections.forEach { connection ->
-                launch {
-                    try {
-                        connection.session.send("concurrentUserCount: $concurrentUserCount")
-                    } catch (e: ClosedSendChannelException) {
-                        logger.info { "SSE connection id: [${connection.sessionId}]이(가) 연결을 종료했습니다." }
-                        currentSseConnections.remove(connection)
-                    } catch (e: Exception) {
-                        logger.error(e) { "SSE connection id: [${connection.sessionId}]에 메시지 전송 실패" }
-                    }
-                }
+            try {
+                val concurrentUserCount = readRedisService.get(event.key)?.toLong() ?: 0
+                // 각 연결의 우편함에 최신 값만 넣는다. 실제 전송은 각 연결의 라우터가 한다.
+                currentSocketConnections.forEach { it.latestCount.trySend(concurrentUserCount) }
+                currentSseConnections.forEach { it.latestCount.trySend(concurrentUserCount) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logger.error(e) { "동시 접속자 수를 전송하지 못했습니다. 다음 이벤트에서 다시 전송합니다." }
             }
         }
     }

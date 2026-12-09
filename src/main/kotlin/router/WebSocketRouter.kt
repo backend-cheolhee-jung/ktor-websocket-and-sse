@@ -2,11 +2,11 @@ package com.example.router
 
 import com.example.model.SocketConnection
 import com.example.model.currentSocketConnections
-import com.example.model.socketConnectionsMutex
 import io.ktor.server.routing.*
 import io.ktor.server.websocket.*
 import io.ktor.websocket.*
-import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.channels.ClosedSendChannelException
+import kotlinx.coroutines.launch
 import java.util.*
 
 /**
@@ -26,11 +26,18 @@ fun Route.socketRouter() {
             session = this,
         )
 
-        try {
-            socketConnectionsMutex.withLock {
-                currentSocketConnections.add(connection)
+        currentSocketConnections.add(connection)
+        val sender = launch {
+            try {
+                for (concurrentUserCount in connection.latestCount) {
+                    send(Frame.Text("concurrentUserCount: $concurrentUserCount"))
+                }
+            } catch (e: ClosedSendChannelException) {
+                // 세션이 닫히면 보내기를 멈춘다. 목록에서 빼는 일은 아래 finally 가 한다.
             }
+        }
 
+        try {
             for (frame in incoming) {
                 if (frame is Frame.Text) {
                     val text = frame.readText()
@@ -40,9 +47,8 @@ fun Route.socketRouter() {
                 }
             }
         } finally {
-            socketConnectionsMutex.withLock {
-                currentSocketConnections.remove(connection)
-            }
+            currentSocketConnections.remove(connection)
+            sender.cancel()
         }
     }
 }
