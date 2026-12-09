@@ -9,4 +9,8 @@ class ReadRedisService(
     suspend fun get(
         key: String,
     ): String? = redisAsyncCommands.get(key).await()
+
+    suspend fun values(
+        key: String,
+    ): List<String> = redisAsyncCommands.hvals(key).await()
 }

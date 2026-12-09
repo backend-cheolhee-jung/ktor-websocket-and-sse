@@ -25,12 +25,12 @@ fun Application.module() {
 
     val concurrentUserCounter by inject<ConcurrentUserCounter>()
     monitor.subscribe(ApplicationStopPreparing) {
-        // 스케줄러를 먼저 멈춰야 종료 중에 끊기는 연결이 한 번 더 차감되지 않는다.
-        // 그다음 이 인스턴스가 Redis 에 더해 둔 만큼만 되돌리고, 끝난 걸 확인한 뒤 연결을 닫는다.
+        // 스케줄러를 먼저 멈춰야 지운 필드를 다시 쓰지 않는다. 그다음 이 인스턴스의 필드를 지우고 연결을 닫는다.
+        // 지우지 못해도 필드는 5초 뒤 만료된다.
         runBlocking {
             withTimeoutOrNull(5.seconds) {
                 concurrentUserScheduler.cancelAndJoin()
-                concurrentUserCounter.release()
+                concurrentUserCounter.remove()
             }
         }
         redisConnection.close()

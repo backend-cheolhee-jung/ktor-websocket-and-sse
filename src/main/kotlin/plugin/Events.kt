@@ -19,7 +19,7 @@ fun Application.configureEventConsumer() {
     launch {
         for (event in channel) {
             try {
-                val concurrentUserCount = readRedisService.get(event.key)?.toLong() ?: 0
+                val concurrentUserCount = readRedisService.values(event.key).sumOf { it.toLong() }
                 // 각 연결의 우편함에 최신 값만 넣는다. 실제 전송은 각 연결의 라우터가 한다.
                 currentSocketConnections.forEach { it.latestCount.trySend(concurrentUserCount) }
                 currentSseConnections.forEach { it.latestCount.trySend(concurrentUserCount) }

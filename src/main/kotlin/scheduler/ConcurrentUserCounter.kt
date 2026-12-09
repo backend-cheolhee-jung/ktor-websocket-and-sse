@@ -4,35 +4,29 @@ import com.example.external.WriteRedisService
 import com.example.model.currentSocketConnections
 import com.example.model.currentSseConnections
 import com.example.util.CONCURRENT_USER_KEY
-import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.withContext
+import java.util.*
+import kotlin.time.Duration.Companion.seconds
 
 /**
- * 이 인스턴스의 접속자 수 중 Redis 에 반영해 둔 값(flushedUserSize)을 기억하고, 달라진 만큼만 Redis 에 더하고 뺀다.
- * flush 는 스케줄러에서만 부르고, release 는 종료 훅이 스케줄러를 멈춘 뒤에 부른다. 그래서 둘이 동시에 돌지 않는다.
+ * 이 인스턴스의 접속자 수를 Redis 해시의 자기 필드에 그대로 쓴다.
+ * 필드는 5초 뒤 만료되므로, 강제 종료로 더 쓰지 못한 인스턴스의 몫은 5초 안에 합계에서 빠진다.
  */
 class ConcurrentUserCounter(
     private val writeRedisService: WriteRedisService,
 ) {
-    @Volatile
-    private var flushedUserSize = 0L
+    private val instanceId = UUID.randomUUID().toString()
 
-    suspend fun flush() {
-        // 명령이 Redis 에 반영됐는데 flushedUserSize 만 못 바뀌는 일이 없게, 종료로 취소돼도 끝까지 실행한다.
-        withContext(NonCancellable) {
-            val currentUserSize = (currentSocketConnections.size + currentSseConnections.size).toLong()
-            val addedUserSize = currentUserSize - flushedUserSize
-
-            if (addedUserSize > 0) writeRedisService.increaseBy(CONCURRENT_USER_KEY, addedUserSize)
-            else if (addedUserSize < 0) writeRedisService.decreaseBy(CONCURRENT_USER_KEY, -addedUserSize)
-
-            flushedUserSize = currentUserSize
-        }
+    suspend fun record() {
+        val currentUserSize = currentSocketConnections.size + currentSseConnections.size
+        writeRedisService.setFieldWithExpiration(
+            key = CONCURRENT_USER_KEY,
+            field = instanceId,
+            value = currentUserSize.toString(),
+            expiration = 5.seconds, // 1초마다 다시 쓰므로 네 번 연속 실패해야 만료된다
+        )
     }
 
-    suspend fun release() {
-        if (flushedUserSize == 0L) return
-        writeRedisService.decreaseBy(CONCURRENT_USER_KEY, flushedUserSize)
-        flushedUserSize = 0
+    suspend fun remove() {
+        writeRedisService.deleteField(CONCURRENT_USER_KEY, instanceId)
     }
 }
