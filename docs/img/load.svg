@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 268" width="1040" height="268" role="img" aria-label="연결마다 호출하면 초당 200만 번의 명령이 Redis 하나로 몰리고, 1초에 한 번 현재 인원을 기록하면 서버 100대 기준 초당 100번이라는 비교" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Nanum Gothic',sans-serif">
+<title>연결마다 호출하면 초당 200만 번의 명령이 Redis 하나로 몰리고, 1초에 한 번 현재 인원을 기록하면 서버 100대 기준 초당 100번이라는 비교</title>
+<style>
+text { fill: #1B2230; }
+.m { fill: #5B6578; }
+.r { fill: #C42B3F; }
+.b { fill: #2D6CDF; }
+.w { fill: #FFFFFF; }
+.code { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+.halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 6px; stroke-linejoin: round; }
+.halo-panel { paint-order: stroke; stroke: #F7F9FB; stroke-width: 6px; stroke-linejoin: round; }
+</style>
+<defs>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1B2230"/></marker>
+<marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6578"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C42B3F"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2D6CDF"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="1039" height="267" rx="14" fill="#FFFFFF" stroke="#E2E7EE"/>
+<text x="30" y="36" font-size="17" font-weight="700" text-anchor="start">연결마다 INCR / DECR</text>
+<text x="560" y="36" font-size="17" font-weight="700" text-anchor="start">1초에 한 번 현재 인원 기록</text>
+<line x1="520" y1="22" x2="520" y2="252" stroke="#CBD3DE"/>
+<rect x="30" y="50" width="110" height="40" rx="8" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="85" y="75" font-size="14" font-weight="500" text-anchor="middle">서버 1</text>
+<rect x="30" y="120" width="110" height="40" rx="8" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="85" y="145" font-size="14" font-weight="500" text-anchor="middle">서버 2</text>
+<rect x="30" y="196" width="110" height="40" rx="8" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="85" y="221" font-size="14" font-weight="500" text-anchor="middle">서버 100</text>
+<text x="85" y="186" font-size="14" font-weight="400" text-anchor="middle" class="m">⋮</text>
+<rect x="370" y="113" width="110" height="54" rx="10" fill="#FBE7EA" stroke="#C42B3F" stroke-width="1.5"/>
+<text x="425" y="145" font-size="15" font-weight="700" text-anchor="middle">Redis</text>
+<rect x="570" y="50" width="110" height="40" rx="8" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="625" y="75" font-size="14" font-weight="500" text-anchor="middle">서버 1</text>
+<rect x="570" y="120" width="110" height="40" rx="8" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="625" y="145" font-size="14" font-weight="500" text-anchor="middle">서버 2</text>
+<rect x="570" y="196" width="110" height="40" rx="8" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="625" y="221" font-size="14" font-weight="500" text-anchor="middle">서버 100</text>
+<text x="625" y="186" font-size="14" font-weight="400" text-anchor="middle" class="m">⋮</text>
+<rect x="910" y="113" width="110" height="54" rx="10" fill="#FBE7EA" stroke="#C42B3F" stroke-width="1.5"/>
+<text x="965" y="145" font-size="15" font-weight="700" text-anchor="middle">Redis</text>
+<path d="M140 56.0 C 255 56.0, 255 123.0, 368 123.0" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 59.5 C 255 59.5, 255 127.2, 368 127.2" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 63.0 C 255 63.0, 255 131.4, 368 131.4" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 66.5 C 255 66.5, 255 135.6, 368 135.6" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 70.0 C 255 70.0, 255 139.8, 368 139.8" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 73.5 C 255 73.5, 255 144.0, 368 144.0" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 77.0 C 255 77.0, 255 148.2, 368 148.2" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 80.5 C 255 80.5, 255 152.4, 368 152.4" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 84.0 C 255 84.0, 255 156.6, 368 156.6" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M680 70 C 795 70, 795 140, 908 140" fill="none" stroke="#C42B3F" stroke-width="1.8"/>
+<path d="M140 126.0 C 255 126.0, 255 123.0, 368 123.0" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 129.5 C 255 129.5, 255 127.2, 368 127.2" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 133.0 C 255 133.0, 255 131.4, 368 131.4" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 136.5 C 255 136.5, 255 135.6, 368 135.6" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 140.0 C 255 140.0, 255 139.8, 368 139.8" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 143.5 C 255 143.5, 255 144.0, 368 144.0" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 147.0 C 255 147.0, 255 148.2, 368 148.2" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 150.5 C 255 150.5, 255 152.4, 368 152.4" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 154.0 C 255 154.0, 255 156.6, 368 156.6" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M680 140 C 795 140, 795 140, 908 140" fill="none" stroke="#C42B3F" stroke-width="1.8"/>
+<path d="M140 202.0 C 255 202.0, 255 123.0, 368 123.0" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 205.5 C 255 205.5, 255 127.2, 368 127.2" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 209.0 C 255 209.0, 255 131.4, 368 131.4" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 212.5 C 255 212.5, 255 135.6, 368 135.6" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 216.0 C 255 216.0, 255 139.8, 368 139.8" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 219.5 C 255 219.5, 255 144.0, 368 144.0" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 223.0 C 255 223.0, 255 148.2, 368 148.2" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 226.5 C 255 226.5, 255 152.4, 368 152.4" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M140 230.0 C 255 230.0, 255 156.6, 368 156.6" fill="none" stroke="#C42B3F" stroke-width="1" opacity="0.55"/>
+<path d="M680 216 C 795 216, 795 140, 908 140" fill="none" stroke="#C42B3F" stroke-width="1.8"/>
+<text x="425" y="200" font-size="16" font-weight="900" text-anchor="middle" class="r">초당 2,000,000회</text>
+<text x="425" y="222" font-size="12.5" font-weight="400" text-anchor="middle" class="m">접속·해제 100만 TPS</text>
+<text x="965" y="200" font-size="16" font-weight="900" text-anchor="middle" class="r">초당 100회</text>
+<text x="965" y="222" font-size="12.5" font-weight="400" text-anchor="middle" class="m">서버 100대 × 1초 1번</text>
+</svg>

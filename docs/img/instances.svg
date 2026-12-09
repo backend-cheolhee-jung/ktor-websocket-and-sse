@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 300" width="1040" height="300" role="img" aria-label="인스턴스마다 Redis 해시의 자기 필드에 현재 인원을 1초마다 다시 쓰고, 강제 종료된 서버 C의 필드는 5초 뒤 만료되어 합계가 250명에서 200명으로 바로잡히는 그림" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Nanum Gothic',sans-serif">
+<title>인스턴스마다 Redis 해시의 자기 필드에 현재 인원을 1초마다 다시 쓰고, 강제 종료된 서버 C의 필드는 5초 뒤 만료되어 합계가 250명에서 200명으로 바로잡히는 그림</title>
+<style>
+text { fill: #1B2230; }
+.m { fill: #5B6578; }
+.r { fill: #C42B3F; }
+.b { fill: #2D6CDF; }
+.w { fill: #FFFFFF; }
+.code { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+.halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 6px; stroke-linejoin: round; }
+.halo-panel { paint-order: stroke; stroke: #F7F9FB; stroke-width: 6px; stroke-linejoin: round; }
+</style>
+<defs>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1B2230"/></marker>
+<marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6578"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C42B3F"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2D6CDF"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="1039" height="299" rx="14" fill="#FFFFFF" stroke="#E2E7EE"/>
+<text x="330" y="44" font-size="15" font-weight="700" text-anchor="start" class="code">concurrent_user:instances</text>
+<text x="568" y="44" font-size="13" font-weight="400" text-anchor="start" class="m">Redis 해시</text>
+<rect x="330" y="56" width="340" height="202" rx="8" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<rect x="330.75" y="202" width="338.5" height="55.25" fill="#FBE7EA"/>
+<line x1="330" y1="90" x2="670" y2="90" stroke="#1B2230" stroke-width="1.5"/>
+<line x1="330" y1="146" x2="670" y2="146" stroke="#CBD3DE"/>
+<line x1="330" y1="202" x2="670" y2="202" stroke="#CBD3DE"/>
+<text x="350" y="78" font-size="13" font-weight="500" text-anchor="start" class="m">필드</text>
+<text x="500" y="78" font-size="13" font-weight="500" text-anchor="start" class="m">인원</text>
+<text x="570" y="78" font-size="13" font-weight="500" text-anchor="start" class="m">만료까지</text>
+<rect x="40" y="92" width="170" height="52" rx="10" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="125.0" y="115.0" font-size="15" font-weight="700" text-anchor="middle">서버 A</text>
+<text x="125.0" y="135.0" font-size="12.5" font-weight="400" text-anchor="middle" class="m">접속 120명</text>
+<text x="350" y="123" font-size="15" font-weight="500" text-anchor="start">서버 A</text>
+<text x="500" y="123" font-size="15" font-weight="700" text-anchor="start">120</text>
+<text x="570" y="123" font-size="14" font-weight="400" text-anchor="start" class="m">5초</text>
+<path d="M212 118 H326" fill="none" stroke="#1B2230" stroke-width="1.5" marker-end="url(#a-ink)"/>
+<text x="270" y="109" font-size="12.5" font-weight="400" text-anchor="middle" class="m">1초마다 다시 씀</text>
+<rect x="40" y="148" width="170" height="52" rx="10" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="125.0" y="171.0" font-size="15" font-weight="700" text-anchor="middle">서버 B</text>
+<text x="125.0" y="191.0" font-size="12.5" font-weight="400" text-anchor="middle" class="m">접속 80명</text>
+<text x="350" y="179" font-size="15" font-weight="500" text-anchor="start">서버 B</text>
+<text x="500" y="179" font-size="15" font-weight="700" text-anchor="start">80</text>
+<text x="570" y="179" font-size="14" font-weight="400" text-anchor="start" class="m">5초</text>
+<path d="M212 174 H326" fill="none" stroke="#1B2230" stroke-width="1.5" marker-end="url(#a-ink)"/>
+<text x="270" y="165" font-size="12.5" font-weight="400" text-anchor="middle" class="m">1초마다 다시 씀</text>
+<rect x="40" y="204" width="170" height="52" rx="10" fill="#F7F9FB" stroke="#C42B3F" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="125.0" y="227.0" font-size="15" font-weight="700" text-anchor="middle">서버 C</text>
+<text x="125.0" y="247.0" font-size="12.5" font-weight="400" text-anchor="middle" class="r">강제 종료</text>
+<text x="350" y="235" font-size="15" font-weight="500" text-anchor="start">서버 C</text>
+<text x="500" y="235" font-size="15" font-weight="700" text-anchor="start" class="r">50</text>
+<text x="570" y="235" font-size="14" font-weight="700" text-anchor="start" class="r">만료 → 삭제</text>
+<path d="M212 230 H326" fill="none" stroke="#CBD3DE" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a-muted)"/>
+<text x="270" y="221" font-size="12.5" font-weight="700" text-anchor="middle" class="r">기록 멈춤</text>
+<path d="M672 118 C 712 118, 712 112, 756 112" fill="none" stroke="#1B2230" stroke-width="1.5" marker-end="url(#a-ink)"/>
+<text x="714" y="104" font-size="12.5" font-weight="400" text-anchor="middle" class="m">HVALS 합</text>
+<rect x="760" y="72" width="240" height="80" rx="10" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="880" y="100" font-size="13" font-weight="400" text-anchor="middle" class="m">지금 합계</text>
+<text x="880" y="136" font-size="28" font-weight="900" text-anchor="middle">250명</text>
+<path d="M880 154 V 194" fill="none" stroke="#C42B3F" stroke-width="1.5" marker-end="url(#a-red)"/>
+<text x="868" y="180" font-size="12.5" font-weight="500" text-anchor="end" class="r">서버 C 필드가 5초 뒤 만료</text>
+<rect x="760" y="198" width="240" height="80" rx="10" fill="#E3ECFB" stroke="#2D6CDF" stroke-width="1.5"/>
+<text x="880" y="226" font-size="13" font-weight="400" text-anchor="middle" class="m">5초 뒤 합계</text>
+<text x="880" y="262" font-size="28" font-weight="900" text-anchor="middle" class="b">200명</text>
+</svg>

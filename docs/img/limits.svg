@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 116" width="1040" height="116" role="img" aria-label="알아둘 점: 최대 1초 지연, 강제 종료된 인스턴스 몫은 최대 5초 남음, Redis 7.4 이상 필요" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Nanum Gothic',sans-serif">
+<title>알아둘 점: 최대 1초 지연, 강제 종료된 인스턴스 몫은 최대 5초 남음, Redis 7.4 이상 필요</title>
+<style>
+text { fill: #1B2230; }
+.m { fill: #5B6578; }
+.r { fill: #C42B3F; }
+.b { fill: #2D6CDF; }
+.w { fill: #FFFFFF; }
+.code { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+.halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 6px; stroke-linejoin: round; }
+.halo-panel { paint-order: stroke; stroke: #F7F9FB; stroke-width: 6px; stroke-linejoin: round; }
+</style>
+<defs>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1B2230"/></marker>
+<marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6578"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C42B3F"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2D6CDF"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="1039" height="115" rx="14" fill="#FFFFFF" stroke="#E2E7EE"/>
+<rect x="24" y="22" width="314" height="72" rx="10" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="181.0" y="55.0" font-size="15" font-weight="700" text-anchor="middle">최대 1초 지연</text>
+<text x="181.0" y="75.0" font-size="12.5" font-weight="400" text-anchor="middle" class="m">기록과 전송 모두 1초 주기</text>
+<rect x="363" y="22" width="314" height="72" rx="10" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="520.0" y="55.0" font-size="15" font-weight="700" text-anchor="middle">강제 종료 몫은 최대 5초</text>
+<text x="520.0" y="75.0" font-size="12.5" font-weight="400" text-anchor="middle" class="m">TTL 이 지나야 합계에서 빠짐</text>
+<rect x="702" y="22" width="314" height="72" rx="10" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="859.0" y="55.0" font-size="15" font-weight="700" text-anchor="middle">Redis 7.4 이상</text>
+<text x="859.0" y="75.0" font-size="12.5" font-weight="400" text-anchor="middle" class="m">필드별 만료(HEXPIRE) 사용</text>
+</svg>

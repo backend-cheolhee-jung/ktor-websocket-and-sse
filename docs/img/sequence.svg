@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 600" width="1040" height="600" role="img" aria-label="접속, 1초 주기의 기록과 합계 전송, 접속 종료까지의 순서" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Nanum Gothic',sans-serif">
+<title>접속, 1초 주기의 기록과 합계 전송, 접속 종료까지의 순서</title>
+<style>
+text { fill: #1B2230; }
+.m { fill: #5B6578; }
+.r { fill: #C42B3F; }
+.b { fill: #2D6CDF; }
+.w { fill: #FFFFFF; }
+.code { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+.halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 6px; stroke-linejoin: round; }
+.halo-panel { paint-order: stroke; stroke: #F7F9FB; stroke-width: 6px; stroke-linejoin: round; }
+</style>
+<defs>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1B2230"/></marker>
+<marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6578"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C42B3F"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2D6CDF"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="1039" height="599" rx="14" fill="#FFFFFF" stroke="#E2E7EE"/>
+<rect x="190" y="166" width="830" height="306" rx="8" fill="#F7F9FB" stroke="#CBD3DE" stroke-dasharray="5 4"/>
+<rect x="190" y="166" width="78" height="26" rx="8" fill="#1B2230"/>
+<text x="229" y="184" font-size="13" font-weight="500" text-anchor="middle" class="w">1초마다</text>
+<text x="282" y="184" font-size="13" font-weight="400" text-anchor="start" class="m">실패하면 로그만 남기고 다음 주기에 다시</text>
+<line x1="90" y1="60" x2="90" y2="586" stroke="#CBD3DE" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="300" y1="60" x2="300" y2="586" stroke="#CBD3DE" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="510" y1="60" x2="510" y2="586" stroke="#CBD3DE" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="720" y1="60" x2="720" y2="586" stroke="#CBD3DE" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="930" y1="60" x2="930" y2="586" stroke="#CBD3DE" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="20" y="16" width="140" height="44" rx="10" fill="#E3ECFB" stroke="#2D6CDF" stroke-width="1.5"/>
+<text x="90.0" y="43.0" font-size="15" font-weight="700" text-anchor="middle">접속자</text>
+<rect x="230" y="16" width="140" height="44" rx="10" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="300.0" y="43.0" font-size="15" font-weight="700" text-anchor="middle">라우터</text>
+<rect x="440" y="16" width="140" height="44" rx="10" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="510.0" y="43.0" font-size="15" font-weight="700" text-anchor="middle">스케줄러</text>
+<rect x="650" y="16" width="140" height="44" rx="10" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="720.0" y="43.0" font-size="15" font-weight="700" text-anchor="middle">이벤트 컨슈머</text>
+<rect x="860" y="16" width="140" height="44" rx="10" fill="#FBE7EA" stroke="#C42B3F" stroke-width="1.5"/>
+<text x="930.0" y="43.0" font-size="15" font-weight="700" text-anchor="middle">Redis</text>
+<path d="M90 100 H296" fill="none" stroke="#2D6CDF" stroke-width="1.5" marker-end="url(#a-blue)"/>
+<text x="195.0" y="92" font-size="14" font-weight="400" text-anchor="middle" class="halo">접속</text>
+<path d="M300 124 h34 v18 h-30" fill="none" stroke="#1B2230" stroke-width="1.5" marker-end="url(#a-ink)"/>
+<text x="342" y="139" font-size="14" font-weight="400" text-anchor="start" class="halo">현재 접속 목록에 추가</text>
+<path d="M510 210 h34 v18 h-30" fill="none" stroke="#1B2230" stroke-width="1.5" marker-end="url(#a-ink)"/>
+<text x="552" y="225" font-size="14" font-weight="400" text-anchor="start" class="halo-panel">내 인원 = WebSocket + SSE 연결 수</text>
+<path d="M510 266 H926" fill="none" stroke="#C42B3F" stroke-width="1.5" marker-end="url(#a-red)"/>
+<text x="720.0" y="258" font-size="14" font-weight="500" text-anchor="middle" class="r halo-panel">내 필드에 내 인원 쓰기, 5초 TTL</text>
+<text x="720.0" y="286" font-size="12.5" font-weight="400" text-anchor="middle" class="m halo-panel">HSET + HEXPIRE 를 Lua 스크립트 한 번으로</text>
+<path d="M510 320 H716" fill="none" stroke="#1B2230" stroke-width="1.5" marker-end="url(#a-ink)"/>
+<text x="615.0" y="312" font-size="14" font-weight="400" text-anchor="middle" class="halo-panel">이벤트 발행</text>
+<path d="M720 362 H926" fill="none" stroke="#1B2230" stroke-width="1.5" marker-end="url(#a-ink)"/>
+<text x="825.0" y="354" font-size="14" font-weight="400" text-anchor="middle" class="halo-panel">HVALS 로 합계</text>
+<path d="M720 404 H304" fill="none" stroke="#1B2230" stroke-width="1.5" marker-end="url(#a-ink)"/>
+<text x="510.0" y="396" font-size="14" font-weight="400" text-anchor="middle" class="halo-panel">연결마다 최신 합계 하나만 보관</text>
+<path d="M300 446 H94" fill="none" stroke="#2D6CDF" stroke-width="1.5" marker-end="url(#a-blue)"/>
+<text x="195.0" y="438" font-size="14" font-weight="400" text-anchor="middle" class="halo-panel">concurrentUserCount: N</text>
+<path d="M90 526 H296" fill="none" stroke="#2D6CDF" stroke-width="1.5" marker-end="url(#a-blue)"/>
+<text x="195.0" y="518" font-size="14" font-weight="400" text-anchor="middle" class="halo">접속 종료</text>
+<path d="M300 550 h34 v18 h-30" fill="none" stroke="#1B2230" stroke-width="1.5" marker-end="url(#a-ink)"/>
+<text x="342" y="565" font-size="14" font-weight="400" text-anchor="start" class="halo">현재 접속 목록에서 제거</text>
+</svg>

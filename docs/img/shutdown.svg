@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 220" width="1040" height="220" role="img" aria-label="정상 종료 시에는 스케줄러를 멈추고 자기 필드를 지워 합계에서 바로 빠지고, 강제 종료 시에는 기록이 멈춘 뒤 5초 뒤 필드가 만료되어 합계에서 빠지는 그림" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Nanum Gothic',sans-serif">
+<title>정상 종료 시에는 스케줄러를 멈추고 자기 필드를 지워 합계에서 바로 빠지고, 강제 종료 시에는 기록이 멈춘 뒤 5초 뒤 필드가 만료되어 합계에서 빠지는 그림</title>
+<style>
+text { fill: #1B2230; }
+.m { fill: #5B6578; }
+.r { fill: #C42B3F; }
+.b { fill: #2D6CDF; }
+.w { fill: #FFFFFF; }
+.code { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+.halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 6px; stroke-linejoin: round; }
+.halo-panel { paint-order: stroke; stroke: #F7F9FB; stroke-width: 6px; stroke-linejoin: round; }
+</style>
+<defs>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1B2230"/></marker>
+<marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6578"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C42B3F"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2D6CDF"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="1039" height="219" rx="14" fill="#FFFFFF" stroke="#E2E7EE"/>
+<text x="40" y="75" font-size="16" font-weight="700" text-anchor="start">정상 종료</text>
+<rect x="170" y="40.0" width="190" height="60" rx="10" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="265.0" y="67.0" font-size="15" font-weight="700" text-anchor="middle">종료 신호</text>
+<text x="265.0" y="87.0" font-size="12.5" font-weight="400" text-anchor="middle" class="m code">ApplicationStopPreparing</text>
+<path d="M362 70 H388" fill="none" stroke="#5B6578" stroke-width="1.5" marker-end="url(#a-muted)"/>
+<rect x="390" y="40.0" width="190" height="60" rx="10" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="485.0" y="67.0" font-size="15" font-weight="700" text-anchor="middle">스케줄러 정지</text>
+<text x="485.0" y="87.0" font-size="12.5" font-weight="400" text-anchor="middle" class="m">지운 필드를 다시 안 쓰게</text>
+<path d="M582 70 H608" fill="none" stroke="#5B6578" stroke-width="1.5" marker-end="url(#a-muted)"/>
+<rect x="610" y="40.0" width="190" height="60" rx="10" fill="#FBE7EA" stroke="#C42B3F" stroke-width="1.5"/>
+<text x="705.0" y="67.0" font-size="15" font-weight="700" text-anchor="middle">내 필드 삭제</text>
+<text x="705.0" y="87.0" font-size="12.5" font-weight="400" text-anchor="middle" class="m code">HDEL</text>
+<path d="M802 70 H828" fill="none" stroke="#5B6578" stroke-width="1.5" marker-end="url(#a-muted)"/>
+<rect x="830" y="40.0" width="190" height="60" rx="10" fill="#E3ECFB" stroke="#2D6CDF" stroke-width="1.5"/>
+<text x="925.0" y="75.0" font-size="15" font-weight="700" text-anchor="middle">합계에서 바로 빠짐</text>
+<text x="40" y="175" font-size="16" font-weight="700" text-anchor="start">강제 종료</text>
+<rect x="170" y="140.0" width="190" height="60" rx="10" fill="#F7F9FB" stroke="#C42B3F" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="265.0" y="167.0" font-size="15" font-weight="700" text-anchor="middle">강제 종료</text>
+<text x="265.0" y="187.0" font-size="12.5" font-weight="400" text-anchor="middle" class="m">kill -9, 장애</text>
+<path d="M362 170 H388" fill="none" stroke="#5B6578" stroke-width="1.5" marker-end="url(#a-muted)"/>
+<rect x="390" y="140.0" width="190" height="60" rx="10" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="485.0" y="167.0" font-size="15" font-weight="700" text-anchor="middle">기록 멈춤</text>
+<text x="485.0" y="187.0" font-size="12.5" font-weight="400" text-anchor="middle" class="m">TTL 갱신 없음</text>
+<path d="M582 170 H608" fill="none" stroke="#5B6578" stroke-width="1.5" marker-end="url(#a-muted)"/>
+<rect x="610" y="140.0" width="190" height="60" rx="10" fill="#FBE7EA" stroke="#C42B3F" stroke-width="1.5"/>
+<text x="705.0" y="167.0" font-size="15" font-weight="700" text-anchor="middle">필드 만료</text>
+<text x="705.0" y="187.0" font-size="12.5" font-weight="400" text-anchor="middle" class="m">5초 뒤</text>
+<path d="M802 170 H828" fill="none" stroke="#5B6578" stroke-width="1.5" marker-end="url(#a-muted)"/>
+<rect x="830" y="140.0" width="190" height="60" rx="10" fill="#E3ECFB" stroke="#2D6CDF" stroke-width="1.5"/>
+<text x="925.0" y="175.0" font-size="15" font-weight="700" text-anchor="middle">5초 안에 합계에서 빠짐</text>
+<line x1="40" y1="120" x2="1000" y2="120" stroke="#CBD3DE" stroke-dasharray="4 4"/>
+</svg>

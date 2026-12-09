@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 384" width="1040" height="384" role="img" aria-label="접속이 몇 번이든 Redis에는 1초에 한 번: 4초 동안 접속과 해제 194건이 들어와도 Redis 쓰기는 1초마다 현재 인원을 한 번씩, 모두 4번" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Nanum Gothic',sans-serif">
+<title>접속이 몇 번이든 Redis에는 1초에 한 번: 4초 동안 접속과 해제 194건이 들어와도 Redis 쓰기는 1초마다 현재 인원을 한 번씩, 모두 4번</title>
+<style>
+text { fill: #1B2230; }
+.m { fill: #5B6578; }
+.r { fill: #C42B3F; }
+.b { fill: #2D6CDF; }
+.w { fill: #FFFFFF; }
+.code { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+.halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 6px; stroke-linejoin: round; }
+.halo-panel { paint-order: stroke; stroke: #F7F9FB; stroke-width: 6px; stroke-linejoin: round; }
+</style>
+<defs>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1B2230"/></marker>
+<marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6578"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C42B3F"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2D6CDF"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="1039" height="383" rx="14" fill="#FFFFFF" stroke="#E2E7EE"/>
+<text x="40" y="76" font-size="40" font-weight="900" text-anchor="start">접속이 몇 번이든, Redis에는 1초에 한 번</text>
+<text x="40" y="112" font-size="17" font-weight="400" text-anchor="start" class="m">접속·해제는 메모리에만 적고, Redis에는 1초마다 인스턴스의 현재 인원만 씁니다.</text>
+<circle cx="46" cy="147" r="4.5" fill="#2D6CDF"/>
+<text x="58" y="152" font-size="14" font-weight="400" text-anchor="start" class="m">접속</text>
+<circle cx="110" cy="147" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<text x="122" y="152" font-size="14" font-weight="400" text-anchor="start" class="m">해제</text>
+<rect x="172" y="141" width="12" height="12" rx="3" fill="#C42B3F"/>
+<text x="192" y="152" font-size="14" font-weight="400" text-anchor="start" class="m">Redis 쓰기</text>
+<text x="1000" y="152" font-size="14" font-weight="700" text-anchor="end">4초 동안 접속·해제 194건, Redis 쓰기 4번</text>
+<text x="40" y="234" font-size="14" font-weight="400" text-anchor="start" class="m">접속 · 해제</text>
+<text x="40" y="351" font-size="14" font-weight="400" text-anchor="start" class="m">Redis</text>
+<line x1="130" y1="290" x2="975" y2="290" stroke="#1B2230" stroke-width="1.5"/>
+<line x1="130.0" y1="284" x2="130.0" y2="296" stroke="#1B2230" stroke-width="1.5"/>
+<text x="130.0" y="314" font-size="12" font-weight="400" text-anchor="middle" class="m">0초</text>
+<line x1="341.2" y1="284" x2="341.2" y2="296" stroke="#1B2230" stroke-width="1.5"/>
+<text x="341.2" y="314" font-size="12" font-weight="400" text-anchor="middle" class="m">1초</text>
+<line x1="552.5" y1="284" x2="552.5" y2="296" stroke="#1B2230" stroke-width="1.5"/>
+<text x="552.5" y="314" font-size="12" font-weight="400" text-anchor="middle" class="m">2초</text>
+<line x1="763.8" y1="284" x2="763.8" y2="296" stroke="#1B2230" stroke-width="1.5"/>
+<text x="763.8" y="314" font-size="12" font-weight="400" text-anchor="middle" class="m">3초</text>
+<line x1="975.0" y1="284" x2="975.0" y2="296" stroke="#1B2230" stroke-width="1.5"/>
+<text x="975.0" y="314" font-size="12" font-weight="400" text-anchor="middle" class="m">4초</text>
+<circle cx="140.0" cy="263.3" r="4.5" fill="#2D6CDF"/>
+<circle cx="195.3" cy="203.7" r="4.5" fill="#2D6CDF"/>
+<circle cx="279.5" cy="230.7" r="4.5" fill="#2D6CDF"/>
+<circle cx="203.0" cy="249.2" r="4.5" fill="#2D6CDF"/>
+<circle cx="284.4" cy="231.6" r="4.5" fill="#2D6CDF"/>
+<circle cx="270.9" cy="239.4" r="4.5" fill="#2D6CDF"/>
+<circle cx="296.2" cy="206.3" r="4.5" fill="#2D6CDF"/>
+<circle cx="211.6" cy="245.5" r="4.5" fill="#2D6CDF"/>
+<circle cx="273.5" cy="190.5" r="4.5" fill="#2D6CDF"/>
+<circle cx="270.8" cy="225.3" r="4.5" fill="#2D6CDF"/>
+<circle cx="316.4" cy="253.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="163.5" cy="229.1" r="4.5" fill="#2D6CDF"/>
+<circle cx="316.6" cy="243.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="263.1" cy="234.5" r="4.5" fill="#2D6CDF"/>
+<circle cx="314.4" cy="262.3" r="4.5" fill="#2D6CDF"/>
+<circle cx="211.2" cy="214.2" r="4.5" fill="#2D6CDF"/>
+<circle cx="300.1" cy="213.9" r="4.5" fill="#2D6CDF"/>
+<circle cx="169.2" cy="211.0" r="4.5" fill="#2D6CDF"/>
+<circle cx="221.9" cy="210.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="319.3" cy="232.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="279.5" cy="259.7" r="4.5" fill="#2D6CDF"/>
+<circle cx="151.2" cy="209.0" r="4.5" fill="#2D6CDF"/>
+<circle cx="247.2" cy="228.7" r="4.5" fill="#2D6CDF"/>
+<circle cx="220.6" cy="202.2" r="4.5" fill="#2D6CDF"/>
+<circle cx="313.8" cy="190.6" r="4.5" fill="#2D6CDF"/>
+<circle cx="209.9" cy="214.9" r="4.5" fill="#2D6CDF"/>
+<circle cx="267.1" cy="263.6" r="4.5" fill="#2D6CDF"/>
+<circle cx="238.5" cy="199.9" r="4.5" fill="#2D6CDF"/>
+<circle cx="217.6" cy="209.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="209.7" cy="221.6" r="4.5" fill="#2D6CDF"/>
+<circle cx="203.6" cy="230.7" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="257.4" cy="205.6" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="313.4" cy="224.5" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="305.1" cy="239.4" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="261.3" cy="229.4" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="236.6" cy="243.9" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="319.7" cy="219.3" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="275.4" cy="207.1" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="252.2" cy="215.4" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="203.2" cy="218.9" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<line x1="341.2" y1="320" x2="341.2" y2="332" stroke="#C42B3F" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="289.2" y="334" width="104" height="28" rx="6" fill="#C42B3F"/>
+<text x="341.2" y="353" font-size="13" font-weight="700" text-anchor="middle" class="w">120명 기록</text>
+<circle cx="503.2" cy="259.7" r="4.5" fill="#2D6CDF"/>
+<circle cx="372.5" cy="254.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="366.1" cy="220.2" r="4.5" fill="#2D6CDF"/>
+<circle cx="380.6" cy="192.5" r="4.5" fill="#2D6CDF"/>
+<circle cx="541.8" cy="204.5" r="4.5" fill="#2D6CDF"/>
+<circle cx="472.2" cy="198.1" r="4.5" fill="#2D6CDF"/>
+<circle cx="438.7" cy="235.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="377.6" cy="263.4" r="4.5" fill="#2D6CDF"/>
+<circle cx="520.4" cy="260.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="520.5" cy="262.3" r="4.5" fill="#2D6CDF"/>
+<circle cx="496.8" cy="209.1" r="4.5" fill="#2D6CDF"/>
+<circle cx="353.3" cy="206.9" r="4.5" fill="#2D6CDF"/>
+<circle cx="365.8" cy="186.1" r="4.5" fill="#2D6CDF"/>
+<circle cx="469.2" cy="205.4" r="4.5" fill="#2D6CDF"/>
+<circle cx="493.0" cy="227.1" r="4.5" fill="#2D6CDF"/>
+<circle cx="482.7" cy="206.0" r="4.5" fill="#2D6CDF"/>
+<circle cx="519.9" cy="205.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="422.8" cy="261.1" r="4.5" fill="#2D6CDF"/>
+<circle cx="373.9" cy="227.1" r="4.5" fill="#2D6CDF"/>
+<circle cx="351.8" cy="262.7" r="4.5" fill="#2D6CDF"/>
+<circle cx="473.1" cy="263.5" r="4.5" fill="#2D6CDF"/>
+<circle cx="355.3" cy="261.6" r="4.5" fill="#2D6CDF"/>
+<circle cx="387.2" cy="267.4" r="4.5" fill="#2D6CDF"/>
+<circle cx="459.4" cy="243.1" r="4.5" fill="#2D6CDF"/>
+<circle cx="402.2" cy="204.7" r="4.5" fill="#2D6CDF"/>
+<circle cx="391.2" cy="233.4" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="361.3" cy="250.6" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="485.3" cy="246.0" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="446.5" cy="188.7" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="372.3" cy="263.2" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="376.3" cy="243.8" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="522.0" cy="189.1" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="520.1" cy="258.4" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="541.1" cy="266.2" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="497.5" cy="221.2" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="398.7" cy="247.1" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="520.0" cy="219.5" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="396.1" cy="220.0" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="520.9" cy="232.9" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="418.5" cy="238.2" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="491.8" cy="214.1" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="489.9" cy="221.5" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="389.2" cy="212.2" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="539.7" cy="269.5" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="472.2" cy="259.3" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="526.9" cy="202.8" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="474.6" cy="197.4" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="446.4" cy="232.8" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="498.8" cy="265.4" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="443.4" cy="201.7" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<line x1="552.5" y1="320" x2="552.5" y2="332" stroke="#C42B3F" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="500.5" y="334" width="104" height="28" rx="6" fill="#C42B3F"/>
+<text x="552.5" y="353" font-size="13" font-weight="700" text-anchor="middle" class="w">120명 기록</text>
+<circle cx="647.9" cy="200.0" r="4.5" fill="#2D6CDF"/>
+<circle cx="689.2" cy="229.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="669.9" cy="228.6" r="4.5" fill="#2D6CDF"/>
+<circle cx="707.3" cy="216.4" r="4.5" fill="#2D6CDF"/>
+<circle cx="706.1" cy="188.2" r="4.5" fill="#2D6CDF"/>
+<circle cx="619.7" cy="231.5" r="4.5" fill="#2D6CDF"/>
+<circle cx="601.3" cy="246.7" r="4.5" fill="#2D6CDF"/>
+<circle cx="618.1" cy="205.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="688.6" cy="222.1" r="4.5" fill="#2D6CDF"/>
+<circle cx="576.9" cy="250.9" r="4.5" fill="#2D6CDF"/>
+<circle cx="719.9" cy="262.9" r="4.5" fill="#2D6CDF"/>
+<circle cx="736.5" cy="243.2" r="4.5" fill="#2D6CDF"/>
+<circle cx="745.9" cy="188.1" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="708.2" cy="236.5" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="701.0" cy="261.4" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="569.6" cy="197.4" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="577.9" cy="195.1" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="578.7" cy="186.8" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="678.2" cy="265.4" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="599.2" cy="197.2" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="601.2" cy="242.7" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="609.0" cy="224.3" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="752.6" cy="221.5" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="691.4" cy="251.0" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="638.4" cy="221.0" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="574.2" cy="205.3" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="717.0" cy="267.8" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="591.7" cy="263.7" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="659.8" cy="196.3" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="602.7" cy="236.6" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="595.1" cy="192.6" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="614.7" cy="240.3" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="668.9" cy="226.4" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="752.6" cy="192.3" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="641.6" cy="212.4" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="563.3" cy="186.5" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="641.6" cy="193.7" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="607.3" cy="263.6" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="711.2" cy="250.2" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="646.0" cy="257.8" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="746.6" cy="253.3" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="689.1" cy="234.1" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<line x1="763.8" y1="320" x2="763.8" y2="332" stroke="#C42B3F" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="711.8" y="334" width="104" height="28" rx="6" fill="#C42B3F"/>
+<text x="763.8" y="353" font-size="13" font-weight="700" text-anchor="middle" class="w">102명 기록</text>
+<circle cx="840.3" cy="220.2" r="4.5" fill="#2D6CDF"/>
+<circle cx="868.8" cy="227.6" r="4.5" fill="#2D6CDF"/>
+<circle cx="882.3" cy="246.6" r="4.5" fill="#2D6CDF"/>
+<circle cx="901.0" cy="239.2" r="4.5" fill="#2D6CDF"/>
+<circle cx="913.2" cy="260.3" r="4.5" fill="#2D6CDF"/>
+<circle cx="935.4" cy="269.0" r="4.5" fill="#2D6CDF"/>
+<circle cx="857.5" cy="226.9" r="4.5" fill="#2D6CDF"/>
+<circle cx="956.8" cy="267.9" r="4.5" fill="#2D6CDF"/>
+<circle cx="842.2" cy="192.7" r="4.5" fill="#2D6CDF"/>
+<circle cx="839.3" cy="260.1" r="4.5" fill="#2D6CDF"/>
+<circle cx="909.2" cy="248.0" r="4.5" fill="#2D6CDF"/>
+<circle cx="956.4" cy="252.1" r="4.5" fill="#2D6CDF"/>
+<circle cx="813.4" cy="206.0" r="4.5" fill="#2D6CDF"/>
+<circle cx="926.5" cy="194.7" r="4.5" fill="#2D6CDF"/>
+<circle cx="948.9" cy="253.2" r="4.5" fill="#2D6CDF"/>
+<circle cx="895.2" cy="245.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="876.2" cy="223.2" r="4.5" fill="#2D6CDF"/>
+<circle cx="940.5" cy="233.3" r="4.5" fill="#2D6CDF"/>
+<circle cx="940.8" cy="208.7" r="4.5" fill="#2D6CDF"/>
+<circle cx="905.1" cy="222.5" r="4.5" fill="#2D6CDF"/>
+<circle cx="849.3" cy="201.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="886.4" cy="205.4" r="4.5" fill="#2D6CDF"/>
+<circle cx="945.7" cy="255.1" r="4.5" fill="#2D6CDF"/>
+<circle cx="838.4" cy="243.4" r="4.5" fill="#2D6CDF"/>
+<circle cx="941.5" cy="195.7" r="4.5" fill="#2D6CDF"/>
+<circle cx="832.6" cy="263.4" r="4.5" fill="#2D6CDF"/>
+<circle cx="774.0" cy="197.1" r="4.5" fill="#2D6CDF"/>
+<circle cx="849.7" cy="187.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="906.3" cy="261.4" r="4.5" fill="#2D6CDF"/>
+<circle cx="806.8" cy="203.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="954.9" cy="244.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="807.3" cy="195.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="893.6" cy="187.3" r="4.5" fill="#2D6CDF"/>
+<circle cx="929.0" cy="235.7" r="4.5" fill="#2D6CDF"/>
+<circle cx="917.4" cy="196.8" r="4.5" fill="#2D6CDF"/>
+<circle cx="837.1" cy="246.0" r="4.5" fill="#2D6CDF"/>
+<circle cx="956.4" cy="232.0" r="4.5" fill="#2D6CDF"/>
+<circle cx="886.2" cy="251.3" r="4.5" fill="#2D6CDF"/>
+<circle cx="908.1" cy="247.6" r="4.5" fill="#2D6CDF"/>
+<circle cx="888.0" cy="194.4" r="4.5" fill="#2D6CDF"/>
+<circle cx="782.4" cy="237.5" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="816.8" cy="234.8" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="821.7" cy="204.7" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="892.3" cy="238.9" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="929.2" cy="206.1" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="946.9" cy="190.4" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="905.8" cy="220.2" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="925.2" cy="241.4" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="927.6" cy="194.8" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="949.6" cy="228.1" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="931.1" cy="221.7" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="939.4" cy="252.4" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="912.8" cy="262.3" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="937.9" cy="202.0" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="911.4" cy="199.0" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="797.7" cy="265.7" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="956.4" cy="190.7" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="788.5" cy="208.0" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="953.7" cy="259.1" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="956.7" cy="209.3" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="811.7" cy="188.5" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<circle cx="863.6" cy="233.0" r="4.2" fill="#FFFFFF" stroke="#2D6CDF" stroke-width="1.6"/>
+<line x1="975.0" y1="320" x2="975.0" y2="332" stroke="#C42B3F" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="923.0" y="334" width="104" height="28" rx="6" fill="#C42B3F"/>
+<text x="975.0" y="353" font-size="13" font-weight="700" text-anchor="middle" class="w">120명 기록</text>
+</svg>

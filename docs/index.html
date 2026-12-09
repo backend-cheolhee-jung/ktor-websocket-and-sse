@@ -4,572 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ktor-websocket-and-sse — 실시간 동시 접속자 집계 서버</title>
-<meta name="description" content="WebSocket과 SSE 접속자를 하나로 세고, Redis에는 1초에 한 번 달라진 만큼만 반영하는 Ktor 서버">
+<meta name="description" content="WebSocket과 SSE 접속자를 인스턴스마다 세고, Redis에는 1초에 한 번 현재 인원만 쓰는 Ktor 서버">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #F4F6F8;
-    --surface: #FFFFFF;
-    --ink: #1B2230;
-    --muted: #5B6578;
-    --line: #CBD3DE;
-    --conn: #2D6CDF;
-    --conn-soft: #E3ECFB;
-    --redis: #C42B3F;
-    --redis-soft: #FBE7EA;
-    --radius: 10px;
-  }
+  :root { --bg: #F4F6F8; --ink: #1B2230; --muted: #5B6578; --line: #CBD3DE; --conn: #2D6CDF; }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Noto Sans KR", system-ui, sans-serif;
-    font-size: 17px;
-    line-height: 1.75;
-    font-variant-numeric: tabular-nums;
-    -webkit-font-smoothing: antialiased;
-  }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 16px; line-height: 1.6; }
   a { color: var(--conn); text-underline-offset: 3px; }
   a:focus-visible { outline: 2px solid var(--conn); outline-offset: 3px; border-radius: 3px; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-  .prose { max-width: 720px; }
-
-  /* 상단 바 */
-  .topbar { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
-  .topbar .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
-  .topbar .name { font-weight: 700; color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap; }
-  .topbar nav { display: flex; gap: 20px; overflow-x: auto; }
-  .topbar nav a { color: var(--muted); text-decoration: none; font-size: 15px; white-space: nowrap; }
-  .topbar nav a:hover { color: var(--ink); }
-
-  /* 첫 화면 */
-  .hero { padding: 72px 0 24px; }
-  .hero h1 {
-    margin: 0 0 20px;
-    font-size: clamp(36px, 6vw, 60px);
-    line-height: 1.15;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-  }
-  .hero p { margin: 0; color: var(--muted); font-size: 18px; }
-  .timeline { margin-top: 40px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; color: var(--muted); margin: 0 0 8px; }
-  .legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .caption { font-size: 15px; color: var(--muted); margin: 12px 0 0; max-width: 720px; }
-
-  /* 본문 */
-  section { padding: 56px 0 8px; scroll-margin-top: 56px; }
-  h2 { font-size: 30px; line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 16px; }
-  h3 { font-size: 20px; line-height: 1.4; font-weight: 700; margin: 40px 0 12px; }
-  p { margin: 0 0 16px; }
-  ul { margin: 0 0 16px; padding-left: 20px; }
-  li { margin-bottom: 8px; }
-  li::marker { color: var(--muted); }
-  strong { font-weight: 700; }
-  code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.88em;
-    background: #E8ECF1;
-    padding: 1px 6px;
-    border-radius: 5px;
-  }
-  pre {
-    background: var(--ink);
-    color: #E8ECF1;
-    padding: 18px 20px;
-    border-radius: var(--radius);
-    overflow-x: auto;
-    font-size: 14px;
-    line-height: 1.6;
-    max-width: 720px;
-  }
-  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
-
-  /* 다이어그램 */
-  .figure {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 20px;
-    margin: 8px 0 16px;
-    overflow-x: auto;
-  }
-  .figure svg { display: block; width: 100%; height: auto; min-width: 720px; }
-  svg text { font-family: inherit; fill: var(--ink); }
-  svg .muted { fill: var(--muted); }
-  svg .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 6px; stroke-linejoin: round; }
-
-  /* 표 */
-  table { border-collapse: collapse; width: 100%; max-width: 720px; margin: 8px 0 20px; font-size: 15px; }
-  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { font-weight: 500; color: var(--muted); border-bottom: 1.5px solid var(--ink); }
-  td.num, th.num { text-align: right; white-space: nowrap; }
-  .wide { max-width: none; }
-
-  /* 종료 순서 */
-  .steps { list-style: none; padding: 0; margin: 8px 0 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: step; }
-  .steps li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin: 0; font-size: 15px; line-height: 1.6; counter-increment: step; }
-  .steps li::before { content: counter(step); display: block; font-weight: 900; font-size: 22px; color: var(--conn); margin-bottom: 6px; }
-  .steps li.redis::before { color: var(--redis); }
-  .steps b { display: block; font-weight: 700; margin-bottom: 4px; }
-
-  footer { border-top: 1px solid var(--line); margin-top: 72px; padding: 28px 0 48px; color: var(--muted); font-size: 15px; }
-
-  /* 첫 화면 타임라인: 한 번만 재생되는 등장 순서 */
-  .tl-dot, .tl-write { opacity: 0; animation: appear 0.35s ease-out forwards; animation-delay: var(--d, 0s); }
-  @keyframes appear { to { opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .tl-dot, .tl-write { opacity: 1; animation: none; }
-  }
-
-  @media (max-width: 760px) {
-    body { font-size: 16px; }
-    .hero { padding-top: 48px; }
-    .topbar nav { display: none; }
-    .steps { grid-template-columns: 1fr 1fr; }
-    h2 { font-size: 25px; }
-  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+  header strong { font-weight: 700; }
+  main { padding: 32px 0 24px; }
+  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  h2 { font-size: 22px; font-weight: 700; margin: 48px 0 12px; }
+  img { display: block; width: 100%; height: auto; }
+  img + img { margin-top: 16px; }
+  pre { background: var(--ink); color: #E8ECF1; padding: 18px 20px; border-radius: 14px; overflow-x: auto; font-size: 14px; line-height: 1.7; margin: 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  footer { color: var(--muted); font-size: 14px; padding: 32px 0 48px; }
 </style>
 </head>
 <body>
-
-<header class="topbar">
+<header>
   <div class="wrap">
-    <a class="name" href="#">ktor-websocket-and-sse</a>
-    <nav aria-label="문서 목차">
-      <a href="#how">동작 방식</a>
-      <a href="#why">왜 스케줄링 방식인가</a>
-      <a href="#concurrency">동시성</a>
-      <a href="#api">API</a>
-      <a href="#run">실행</a>
-      <a href="https://github.com/backend-cheolhee-jung/ktor-websocket-and-sse">GitHub</a>
-    </nav>
+    <strong>ktor-websocket-and-sse</strong>
+    <a href="https://github.com/backend-cheolhee-jung/ktor-websocket-and-sse">GitHub</a>
   </div>
 </header>
-
 <main class="wrap">
+  <h1>접속이 몇 번이든, Redis에는 1초에 한 번</h1>
+  <img src="img/hero.svg" alt="4초 동안 접속과 해제 194건이 들어와도 Redis 쓰기는 1초마다 현재 인원을 한 번씩, 모두 4번">
 
-  <div class="hero">
-    <h1>접속이 몇 번이든,<br>Redis에는 1초에 한 번</h1>
-    <p class="prose">WebSocket과 SSE로 들어온 접속자를 하나의 숫자로 세고, 접속한 모두에게 현재 인원을 보내는 Ktor 서버입니다. 접속과 해제는 메모리에만 적고, Redis에는 1초마다 달라진 만큼만 반영합니다.</p>
+  <h2>동작 방식</h2>
+  <img src="img/flow.svg" alt="접속·해제는 메모리에만 기록하고, 1초마다 인스턴스의 현재 인원을 Redis 해시에 5초 만료로 쓴 뒤, 모든 인스턴스의 합계를 접속한 모두에게 보내는 흐름">
+  <img src="img/sequence.svg" alt="접속, 1초 주기의 기록과 합계 전송, 접속 종료까지의 순서">
 
-    <div class="timeline">
-      <div class="legend" aria-hidden="true">
-        <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="#2D6CDF"/></svg>접속</span>
-        <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.2" fill="#fff" stroke="#2D6CDF" stroke-width="1.6"/></svg>해제</span>
-        <span><svg width="14" height="12"><rect x="1" y="1" width="12" height="10" rx="3" fill="#C42B3F"/></svg>Redis 쓰기</span>
-      </div>
-      <div class="figure">
-        <svg id="tick-timeline" viewBox="0 0 1040 250" role="img"
-             aria-label="4초 동안 접속과 해제 194건이 들어오는 동안 Redis 쓰기는 1초 끝마다 한 번씩, 모두 3번만 일어나는 타임라인">
-          <text x="0" y="86" font-size="14" class="muted">접속 · 해제</text>
-          <text x="0" y="212" font-size="14" class="muted">Redis 쓰기</text>
-          <line x1="110" y1="145" x2="975" y2="145" stroke="#1B2230" stroke-width="1.5"/>
-          <g id="tl-ticks"></g>
-          <g id="tl-dots"></g>
-          <g id="tl-writes"></g>
-        </svg>
-      </div>
-      <p class="caption">4초 동안 접속·해제 194건이 들어와도 Redis 쓰기는 3번입니다. 들어온 만큼 나간 둘째 초에는 Redis를 부르지 않습니다.</p>
-    </div>
-  </div>
+  <h2>인스턴스별 현재 인원과 5초 TTL</h2>
+  <img src="img/instances.svg" alt="강제 종료된 서버 C의 필드가 5초 뒤 만료되어 합계가 250명에서 200명으로 바로잡히는 그림">
 
-  <section id="how">
-    <h2>동작 방식</h2>
-    <div class="prose">
-      <p>접속자 수는 Redis에 숫자 하나로 관리합니다. 이 숫자는 매 순간 고치지 않고 <strong>1초에 한 번 몰아서</strong> 고칩니다.</p>
-      <ul>
-        <li>누군가 접속하거나 나가면 서버 메모리의 <strong>현재 접속 목록</strong>에만 넣고 뺍니다. Redis는 건드리지 않습니다.</li>
-        <li>1초마다 <strong>지금 인원</strong>과 <strong>Redis에 반영해 둔 인원</strong>을 비교해, 늘어난 만큼 increase 하거나 줄어든 만큼 decrease 합니다.</li>
-        <li>반영이 끝나면 이벤트를 발행해 접속한 모두에게 현재 인원을 보냅니다. 다른 인스턴스의 변화도 전해야 하므로 이 인스턴스의 인원이 그대로여도 매초 보냅니다.</li>
-      </ul>
-    </div>
+  <h2>Redis 부하</h2>
+  <img src="img/load.svg" alt="연결마다 호출하면 초당 200만 번, 1초에 한 번 현재 인원을 기록하면 서버 100대 기준 초당 100번">
 
-    <h3>한눈에 보기</h3>
-    <div class="figure">
-      <svg viewBox="0 0 1040 250" role="img" aria-label="접속·해제는 현재 접속 목록에만 기록되고, 1초마다 비교해 변화가 있으면 Redis에 반영한 뒤 이벤트를 발행해 모든 연결에 현재 인원을 보내는 흐름">
-        <defs>
-          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="#5B6578"/>
-          </marker>
-          <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="#C42B3F"/>
-          </marker>
-        </defs>
-        <g fill="none" stroke="#5B6578" stroke-width="1.5">
-          <path d="M180 125 H216" marker-end="url(#arrow)"/>
-          <path d="M420 125 H456" marker-end="url(#arrow)"/>
-          <path d="M650 112 C 676 112, 676 45, 696 45" stroke="#C42B3F" marker-end="url(#arrow-red)"/>
-          <path d="M650 138 C 676 138, 676 205, 696 205" marker-end="url(#arrow)"/>
-          <path d="M780 77 V 169" marker-end="url(#arrow)"/>
-          <path d="M860 205 C 878 205, 878 125, 886 125" marker-end="url(#arrow)"/>
-        </g>
-        <g>
-          <rect x="10" y="93" width="170" height="64" rx="10" fill="#E3ECFB" stroke="#2D6CDF" stroke-width="1.5"/>
-          <text x="95" y="120" text-anchor="middle" font-size="16" font-weight="700">접속 / 해제</text>
-          <text x="95" y="142" text-anchor="middle" font-size="13" class="muted">WebSocket, SSE</text>
+  <h2>종료</h2>
+  <img src="img/shutdown.svg" alt="정상 종료는 자기 필드를 지워 바로 빠지고, 강제 종료는 5초 뒤 필드가 만료되어 빠짐">
 
-          <rect x="220" y="93" width="200" height="64" rx="10" fill="#fff" stroke="#CBD3DE" stroke-width="1.5"/>
-          <text x="320" y="120" text-anchor="middle" font-size="16" font-weight="700">현재 접속 목록</text>
-          <text x="320" y="142" text-anchor="middle" font-size="13" class="muted">메모리에만 기록</text>
+  <h2>API</h2>
+  <img src="img/api.svg" alt="GET / 헬스 체크, WS /ws, SSE /events 로 1초마다 접속자 수를 받음">
 
-          <rect x="460" y="93" width="190" height="64" rx="10" fill="#fff" stroke="#CBD3DE" stroke-width="1.5"/>
-          <text x="555" y="120" text-anchor="middle" font-size="16" font-weight="700">1초마다 비교</text>
-          <text x="555" y="142" text-anchor="middle" font-size="13" class="muted">지금 − 반영해 둔 인원</text>
+  <h2>알아둘 점</h2>
+  <img src="img/limits.svg" alt="최대 1초 지연, 강제 종료 몫은 최대 5초 남음, Redis 7.4 이상 필요">
 
-          <rect x="700" y="13" width="160" height="64" rx="10" fill="#FBE7EA" stroke="#C42B3F" stroke-width="1.5"/>
-          <text x="780" y="40" text-anchor="middle" font-size="16" font-weight="700">Redis 반영</text>
-          <text x="780" y="62" text-anchor="middle" font-size="13" class="muted">INCRBY / DECRBY</text>
-
-          <rect x="700" y="173" width="160" height="64" rx="10" fill="#fff" stroke="#CBD3DE" stroke-width="1.5"/>
-          <text x="780" y="200" text-anchor="middle" font-size="16" font-weight="700">이벤트 발행</text>
-          <text x="780" y="222" text-anchor="middle" font-size="13" class="muted">매초</text>
-
-          <rect x="890" y="93" width="140" height="64" rx="10" fill="#E3ECFB" stroke="#2D6CDF" stroke-width="1.5"/>
-          <text x="960" y="120" text-anchor="middle" font-size="16" font-weight="700">현재 인원 전송</text>
-          <text x="960" y="142" text-anchor="middle" font-size="13" class="muted">접속한 모두에게</text>
-        </g>
-        <text x="668" y="58" text-anchor="end" font-size="13" fill="#C42B3F" style="fill:#C42B3F">변화 있음</text>
-        <text x="668" y="232" text-anchor="end" font-size="13" class="muted">변화 없음, Redis 호출 없음</text>
-      </svg>
-    </div>
-
-    <h3>1초 주기 흐름</h3>
-    <div class="figure">
-      <svg viewBox="0 0 1040 640" role="img" aria-label="접속, 1초 주기의 Redis 반영과 이벤트 발행, 각 연결로의 전송, 접속 종료까지의 순서도">
-        <defs>
-          <marker id="sq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="#1B2230"/>
-          </marker>
-          <marker id="sq-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="#C42B3F"/>
-          </marker>
-          <marker id="sq-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="#2D6CDF"/>
-          </marker>
-        </defs>
-
-        <!-- 1초 주기 구간 -->
-        <rect x="200" y="162" width="830" height="352" rx="8" fill="#F7F9FB" stroke="#CBD3DE" stroke-dasharray="5 4"/>
-        <rect x="200" y="162" width="78" height="26" rx="8" fill="#1B2230"/>
-        <text x="239" y="180" text-anchor="middle" font-size="13" font-weight="500" style="fill:#fff">1초마다</text>
-
-        <!-- 참여자 -->
-        <g stroke="#CBD3DE" stroke-width="1.5" stroke-dasharray="4 4">
-          <line x1="90" y1="54" x2="90" y2="630"/>
-          <line x1="310" y1="54" x2="310" y2="630"/>
-          <line x1="520" y1="54" x2="520" y2="630"/>
-          <line x1="730" y1="54" x2="730" y2="630"/>
-          <line x1="940" y1="54" x2="940" y2="630"/>
-        </g>
-        <g font-size="15" font-weight="700" text-anchor="middle">
-          <rect x="20" y="10" width="140" height="44" rx="10" fill="#E3ECFB" stroke="#2D6CDF" stroke-width="1.5"/>
-          <text x="90" y="38">접속자</text>
-          <rect x="240" y="10" width="140" height="44" rx="10" fill="#fff" stroke="#CBD3DE" stroke-width="1.5"/>
-          <text x="310" y="38">라우터</text>
-          <rect x="450" y="10" width="140" height="44" rx="10" fill="#fff" stroke="#CBD3DE" stroke-width="1.5"/>
-          <text x="520" y="38">스케줄러</text>
-          <rect x="660" y="10" width="140" height="44" rx="10" fill="#fff" stroke="#CBD3DE" stroke-width="1.5"/>
-          <text x="730" y="38">이벤트 컨슈머</text>
-          <rect x="870" y="10" width="140" height="44" rx="10" fill="#FBE7EA" stroke="#C42B3F" stroke-width="1.5"/>
-          <text x="940" y="38">Redis</text>
-        </g>
-
-        <g fill="none" stroke-width="1.5">
-          <path d="M90 100 H306" stroke="#2D6CDF" marker-end="url(#sq-blue)"/>
-          <path d="M310 124 h34 v18 h-30" stroke="#1B2230" marker-end="url(#sq)"/>
-          <path d="M520 206 h34 v18 h-30" stroke="#1B2230" marker-end="url(#sq)"/>
-          <path d="M520 256 H936" stroke="#C42B3F" marker-end="url(#sq-red)"/>
-          <path d="M520 306 h34 v18 h-30" stroke="#1B2230" marker-end="url(#sq)"/>
-          <path d="M520 388 H726" stroke="#1B2230" marker-end="url(#sq)"/>
-          <path d="M730 426 H936" stroke="#1B2230" marker-end="url(#sq)"/>
-          <path d="M730 462 H314" stroke="#1B2230" marker-end="url(#sq)"/>
-          <path d="M310 496 H94" stroke="#2D6CDF" marker-end="url(#sq-blue)"/>
-          <path d="M90 560 H306" stroke="#2D6CDF" marker-end="url(#sq-blue)"/>
-          <path d="M310 586 h34 v18 h-30" stroke="#1B2230" marker-end="url(#sq)"/>
-        </g>
-
-        <g font-size="14">
-          <text x="200" y="92" text-anchor="middle" class="halo">접속</text>
-          <text x="352" y="139" class="halo">현재 접속 목록에 추가 (잠금 없이 동시 추가되는 집합)</text>
-          <text x="562" y="221" class="halo">지금 인원 − 반영해 둔 인원 = 차이</text>
-          <text x="728" y="248" text-anchor="middle" class="halo" style="fill:#C42B3F" font-weight="500">차이만큼 INCRBY / DECRBY</text>
-          <text x="728" y="276" text-anchor="middle" font-size="13" class="muted halo">차이가 0이면 부르지 않음</text>
-          <text x="562" y="321" class="halo">반영해 둔 인원 = 지금 인원</text>
-          <text x="562" y="342" font-size="13" class="muted halo">실패하면 그대로 두고 다음 주기에 다시 반영</text>
-          <text x="625" y="380" text-anchor="middle" class="halo">이벤트 발행</text>
-          <text x="835" y="418" text-anchor="middle" class="halo">GET 현재 인원</text>
-          <text x="520" y="454" text-anchor="middle" class="halo">연결마다 최신 인원 하나만 보관</text>
-          <text x="200" y="488" text-anchor="middle" class="halo">concurrentUserCount: N</text>
-          <text x="200" y="552" text-anchor="middle" class="halo">접속 종료</text>
-          <text x="352" y="601" class="halo">현재 접속 목록에서 제거 → 다음 주기에 감소분으로 반영</text>
-        </g>
-      </svg>
-    </div>
-    <p class="prose">연결이 끊기면 그 연결을 맡은 라우터가 현재 접속 목록에서 직접 뺍니다. SSE는 15초 heartbeat나 인원 전송이 실패하는 순간, WebSocket은 15초 ping으로 끊김을 알아차립니다.</p>
-  </section>
-
-  <section id="why">
-    <h2>왜 스케줄링 방식인가</h2>
-    <div class="prose">
-      <p>가장 단순한 방법은 연결될 때 <code>INCR</code>, 끊어질 때 <code>DECR</code> 하는 것입니다. 하지만 그러면 Redis 명령 수가 연결 이벤트 수에 그대로 비례합니다.</p>
-      <ul>
-        <li>모든 명령이 <code>concurrent_user</code> 키 하나에 몰립니다. Redis는 명령을 단일 스레드로 처리하므로 이 키가 곧 병목입니다.</li>
-        <li>매 호출이 네트워크 왕복이라 연결 수립 자체가 Redis 지연에 묶입니다.</li>
-        <li>인스턴스를 늘려도 Redis로 가는 명령 총량은 줄지 않고 그대로 합산됩니다.</li>
-      </ul>
-    </div>
-
-    <div class="figure">
-      <svg id="fan" viewBox="0 0 1040 258" role="img" aria-label="연결마다 호출하면 서버마다 수많은 명령이 Redis 하나로 몰리고, 1초에 한 번 반영하면 서버마다 명령이 하나씩만 간다는 비교">
-        <text x="20" y="30" font-size="17" font-weight="700">연결마다 INCR / DECR</text>
-        <text x="560" y="30" font-size="17" font-weight="700">1초에 한 번 INCRBY / DECRBY</text>
-        <line x1="520" y1="20" x2="520" y2="250" stroke="#CBD3DE"/>
-        <g id="fan-lines"></g>
-        <g font-size="14" font-weight="500" text-anchor="middle">
-          <rect x="30" y="64" width="110" height="40" rx="8" fill="#fff" stroke="#CBD3DE" stroke-width="1.5"/><text x="85" y="89">서버 1</text>
-          <rect x="30" y="134" width="110" height="40" rx="8" fill="#fff" stroke="#CBD3DE" stroke-width="1.5"/><text x="85" y="159">서버 2</text>
-          <text x="85" y="200" class="muted">⋮</text>
-          <rect x="30" y="210" width="110" height="40" rx="8" fill="#fff" stroke="#CBD3DE" stroke-width="1.5"/><text x="85" y="235">서버 100</text>
-          <rect x="370" y="127" width="110" height="54" rx="10" fill="#FBE7EA" stroke="#C42B3F" stroke-width="1.5"/><text x="425" y="159">Redis</text>
-
-          <rect x="570" y="64" width="110" height="40" rx="8" fill="#fff" stroke="#CBD3DE" stroke-width="1.5"/><text x="625" y="89">서버 1</text>
-          <rect x="570" y="134" width="110" height="40" rx="8" fill="#fff" stroke="#CBD3DE" stroke-width="1.5"/><text x="625" y="159">서버 2</text>
-          <text x="625" y="200" class="muted">⋮</text>
-          <rect x="570" y="210" width="110" height="40" rx="8" fill="#fff" stroke="#CBD3DE" stroke-width="1.5"/><text x="625" y="235">서버 100</text>
-          <rect x="910" y="127" width="110" height="54" rx="10" fill="#FBE7EA" stroke="#C42B3F" stroke-width="1.5"/><text x="965" y="159">Redis</text>
-        </g>
-        <text x="425" y="214" text-anchor="middle" font-size="15" font-weight="700" style="fill:#C42B3F">초당 2,000,000회</text>
-        <text x="965" y="214" text-anchor="middle" font-size="15" font-weight="700" style="fill:#C42B3F">초당 최대 100회</text>
-        <text x="425" y="236" text-anchor="middle" font-size="13" class="muted">접속·해제 100만 TPS</text>
-        <text x="965" y="236" text-anchor="middle" font-size="13" class="muted">인스턴스당 1회</text>
-      </svg>
-    </div>
-
-    <h3>메모리에 쌓고, 1초마다 달라진 만큼만 반영</h3>
-    <div class="prose">
-      <p>서버는 <strong>현재 접속 목록</strong>과, 지금까지 Redis에 더해 둔 <strong>반영해 둔 인원</strong>(숫자 하나)을 들고 있습니다. 1초마다 둘을 비교해 그 차이만큼만 Redis에 반영합니다.</p>
-    </div>
-    <table>
-      <thead><tr><th class="num">반영해 둔 인원</th><th class="num">지금 인원</th><th class="num">차이</th><th>Redis에 하는 일</th></tr></thead>
-      <tbody>
-        <tr><td class="num">100명</td><td class="num">130명</td><td class="num"><strong>+30</strong></td><td>30만큼 increase</td></tr>
-        <tr><td class="num">100명</td><td class="num">70명</td><td class="num"><strong>−30</strong></td><td>30만큼 decrease</td></tr>
-        <tr><td class="num">100명</td><td class="num">100명</td><td class="num"><strong>0</strong></td><td>호출하지 않음</td></tr>
-      </tbody>
-    </table>
-    <div class="prose">
-      <ul>
-        <li>Redis에 보내는 값은 "지금 130명"이 아니라 "30명 늘었다"입니다. 서버가 여러 대여도 각자 자기 몫의 변화량만 더하고 빼면, Redis의 숫자는 전체 합계가 됩니다. 서버끼리 대화할 필요가 없습니다.</li>
-        <li>WebSocket과 SSE 목록은 따로 두지만 셀 때는 합친 인원으로 비교합니다. 어떤 방식으로 접속했든 하나의 숫자로 집계됩니다.</li>
-        <li>Redis 반영이 성공하면 반영해 둔 인원을 지금 인원으로 바꿉니다. 실패하면 그대로 두므로 다음 주기에 밀린 차이까지 한 번에 반영됩니다.</li>
-      </ul>
-    </div>
-
-    <h3>접속·해제 100만 TPS 기준 비교</h3>
-    <p class="prose">초당 접속 100만 건, 해제 100만 건을 서버 100대가 나눠 처리한다고 가정합니다. 한 대가 맡는 양은 접속 10,000 TPS, 해제 10,000 TPS입니다.</p>
-    <table class="wide">
-      <thead><tr><th>인스턴스 1대의 1초간 이벤트</th><th>매번 호출 방식</th><th>스케줄링 방식</th><th class="num">감소율</th></tr></thead>
-      <tbody>
-        <tr><td>접속 10,000 / 해제 0</td><td><code>INCR</code> × 10,000 = <strong>10,000회</strong></td><td><code>INCRBY 10000</code> × 1 = <strong>1회</strong></td><td class="num">99.99%</td></tr>
-        <tr><td>접속 10,000 / 해제 10,000</td><td><code>INCR</code> 10,000 + <code>DECR</code> 10,000 = <strong>20,000회</strong></td><td>차이 0 → <strong>0회</strong></td><td class="num">100%</td></tr>
-        <tr><td>접속 10,000 / 해제 8,000</td><td><strong>18,000회</strong></td><td><code>INCRBY 2000</code> × 1 = <strong>1회</strong></td><td class="num">99.994%</td></tr>
-        <tr><td>접속 6,000 / 해제 10,000</td><td><strong>16,000회</strong></td><td><code>DECRBY 4000</code> × 1 = <strong>1회</strong></td><td class="num">99.994%</td></tr>
-      </tbody>
-    </table>
-    <table>
-      <thead><tr><th>전체 서비스 (서버 100대)</th><th>매번 호출 방식</th><th>스케줄링 방식</th></tr></thead>
-      <tbody>
-        <tr><td>Redis 쓰기 명령</td><td>초당 <strong>2,000,000회</strong></td><td>초당 <strong>최대 100회</strong></td></tr>
-        <tr><td>늘어나는 기준</td><td>연결 이벤트 수(TPS)</td><td>인스턴스 수</td></tr>
-        <tr><td>연결 수립 지연</td><td>Redis 왕복 포함</td><td>메모리 연산만</td></tr>
-      </tbody>
-    </table>
-    <p class="prose">Redis 단일 노드는 보통 초당 수만에서 십수만 건을 처리합니다. 초당 200만 건은 이 한계를 크게 넘고, 키 하나에 몰리는 트래픽이라 샤딩으로 나눌 수도 없습니다. 스케줄링 방식의 초당 100회는 처리 용량의 0.1% 수준이고, 접속 트래픽이 10배가 되어도 서버 대수를 늘리지 않는 한 그대로입니다.</p>
-  </section>
-
-  <section id="concurrency">
-    <h2>동시에 몰려도 숫자가 어긋나지 않는 이유</h2>
-    <div class="prose">
-      <ul>
-        <li><strong>현재 접속 목록은 동시에 넣고 빼도 안전한 집합입니다</strong> (<code>ConcurrentHashMap</code> 기반). 잠금이 없어서 접속·해제가 서로 기다리지 않고, Redis가 느려도 접속 처리는 늦어지지 않습니다.</li>
-        <li><strong>Redis에 반영하는 쪽은 스케줄러 하나뿐입니다.</strong> 반영해 둔 인원도 스케줄러만 고치므로 두 곳에서 계산이 엇갈릴 일이 없습니다.</li>
-        <li><strong>세는 순간 접속이 몰려 한두 명 어긋나도 다음 주기에 맞춰집니다.</strong> 매 주기 "지금 인원 − 반영해 둔 인원"을 다시 계산하므로 오차가 쌓이지 않습니다.</li>
-        <li><strong>브로드캐스트는 목록을 고치지 않습니다.</strong> 각 연결의 우편함(<code>Channel.CONFLATED</code>)에 최신 인원만 넣고, 실제 전송과 목록에서 빼는 일은 그 연결의 라우터가 합니다. 느린 연결이 있어도 보낼 값이 쌓이지 않습니다.</li>
-        <li><strong>Redis 명령이 실패해도 멈추지 않습니다.</strong> 스케줄러와 컨슈머는 실패를 로그로 남기고 다음 주기에 다시 시도합니다.</li>
-      </ul>
-    </div>
-
-    <h3>종료할 때</h3>
-    <ol class="steps">
-      <li><b>종료 신호</b><code>ApplicationStopPreparing</code></li>
-      <li><b>스케줄러 정지</b>진행 중인 반영은 끝까지 마쳐서 종료 중에 끊기는 연결을 한 번 더 빼지 않음</li>
-      <li class="redis"><b>되돌리기</b>이 인스턴스가 Redis에 반영해 둔 만큼만 <code>DECRBY</code></li>
-      <li><b>연결 닫기</b>되돌리기가 끝난 뒤 Redis 연결 종료 (최대 5초 대기)</li>
-    </ol>
-  </section>
-
-  <section id="tradeoff">
-    <h2>트레이드오프</h2>
-    <div class="prose">
-      <ul>
-        <li><strong>최대 1초의 반영 지연.</strong> 동시 접속자 수는 순간 정확도보다 추세가 중요한 지표이고, 다음 주기에 정확한 값으로 수렴합니다.</li>
-        <li><strong>브로드캐스트 주기도 1초.</strong> 클라이언트가 받는 갱신 간격도 최대 1초입니다.</li>
-        <li><strong>비정상 종료 시 카운터 잔존.</strong> 강제 종료되면 그 인스턴스가 반영해 둔 값이 Redis에 남습니다.</li>
-        <li><strong>응답 유실 시 중복 반영.</strong> Redis에는 반영됐는데 응답이 끊겨 실패로 보이면 다음 주기에 같은 차이를 한 번 더 반영합니다.</li>
-      </ul>
-      <p>두 한계 모두 인스턴스별 키에 절대값을 TTL과 함께 쓰는 방식(예: <code>SET concurrent_user:{instanceId} {인원} EX 5</code>, 조회 시 합산)으로 보완할 수 있습니다.</p>
-    </div>
-  </section>
-
-  <section id="api">
-    <h2>API</h2>
-    <table>
-      <thead><tr><th>Method</th><th>Path</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td><code>GET</code></td><td><code>/</code></td><td>헬스 체크. <code>healthy</code>를 반환합니다.</td></tr>
-        <tr><td><code>WS</code></td><td><code>/ws</code></td><td>WebSocket 연결. <code>bye</code>를 보내면 서버가 정상 종료 코드로 연결을 닫습니다.</td></tr>
-        <tr><td><code>SSE</code></td><td><code>/events</code></td><td>SSE 연결. 15초마다 <code>heartbeat</code> 이벤트가 전송됩니다.</td></tr>
-      </tbody>
-    </table>
-    <p class="prose">두 실시간 엔드포인트 모두 동시 접속자 수가 갱신될 때마다 아래 메시지를 받습니다.</p>
-    <pre><code>concurrentUserCount: 42</code></pre>
-  </section>
-
-  <section id="run">
-    <h2>실행</h2>
-    <p class="prose">Redis가 필요합니다.</p>
-    <pre><code>docker run -d --name redis -p 6379:6379 redis:7
-./gradlew run</code></pre>
-    <p class="prose">기본 포트는 <code>8080</code>이며 <code>PORT</code> 환경 변수로 바꿀 수 있습니다.</p>
-    <pre><code># SSE
-curl -N http://localhost:8080/events
-
-# WebSocket (websocat 등)
-websocat ws://localhost:8080/ws</code></pre>
-
-    <h3>설정</h3>
-    <p class="prose"><code>src/main/resources/application.conf</code></p>
-    <table>
-      <thead><tr><th>키</th><th>기본값</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td><code>ktor.deployment.port</code></td><td><code>8080</code></td><td>서버 포트 (<code>PORT</code> 환경 변수로 덮어씀)</td></tr>
-        <tr><td><code>ktor.redis.host</code></td><td><code>localhost</code></td><td>Redis 호스트</td></tr>
-        <tr><td><code>ktor.redis.port</code></td><td><code>6379</code></td><td>Redis 포트</td></tr>
-        <tr><td><code>ktor.redis.password</code></td><td>없음</td><td>Redis 비밀번호 (<code>REDIS_PASSWORD</code> 환경 변수)</td></tr>
-      </tbody>
-    </table>
-
-    <h3>기술 스택</h3>
-    <table>
-      <tbody>
-        <tr><td>언어, 런타임</td><td>Kotlin 2.1.10, JVM 21</td></tr>
-        <tr><td>프레임워크</td><td>Ktor 3.2.1 (Netty)</td></tr>
-        <tr><td>실시간</td><td><code>ktor-server-websockets</code>, <code>ktor-server-sse</code></td></tr>
-        <tr><td>저장소</td><td>Redis (Lettuce 비동기 클라이언트)</td></tr>
-        <tr><td>DI</td><td>Koin 3.5.6</td></tr>
-        <tr><td>스케줄러</td><td><code>Application</code> 스코프의 코루틴 루프</td></tr>
-        <tr><td>로깅</td><td>kotlin-logging, Logback</td></tr>
-      </tbody>
-    </table>
-  </section>
-
+  <h2>실행</h2>
+<pre><code>docker run -d -p 6379:6379 redis:7            # 7.4 이상 (HEXPIRE)
+./gradlew run                                   # PORT, REDIS_PASSWORD 환경 변수 / ktor.redis.host·port 는 application.conf
+curl -N http://localhost:8080/events             # SSE
+websocat ws://localhost:8080/ws                  # WebSocket</code></pre>
 </main>
-
 <footer>
-  <div class="wrap">
-    소스 코드와 README는 <a href="https://github.com/backend-cheolhee-jung/ktor-websocket-and-sse">GitHub 저장소</a>에 있습니다.
-  </div>
+  <div class="wrap">Kotlin 2.1, Ktor 3.2 (Netty), Redis 7.4 (Lettuce), Koin</div>
 </footer>
-
-<script>
-  (function () {
-    const NS = "http://www.w3.org/2000/svg";
-    const el = (name, attrs) => {
-      const node = document.createElementNS(NS, name);
-      for (const key in attrs) node.setAttribute(key, attrs[key]);
-      return node;
-    };
-
-    // 첫 화면 타임라인: 1초 구간마다 접속·해제 점을 뿌리고, 구간 끝에서 Redis 쓰기를 한 번 표시한다.
-    const seconds = [
-      { connected: 30, disconnected: 10, write: "INCRBY 20" },
-      { connected: 25, disconnected: 25, write: null },
-      { connected: 12, disconnected: 30, write: "DECRBY 18" },
-      { connected: 40, disconnected: 22, write: "INCRBY 18" },
-    ];
-    const left = 110, right = 975, axisY = 145;
-    const span = (right - left) / seconds.length;
-    let seed = 7;
-    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-
-    const ticks = document.getElementById("tl-ticks");
-    const dots = document.getElementById("tl-dots");
-    const writes = document.getElementById("tl-writes");
-
-    for (let i = 0; i <= seconds.length; i++) {
-      const x = left + span * i;
-      ticks.appendChild(el("line", { x1: x, y1: axisY - 6, x2: x, y2: axisY + 6, stroke: "#1B2230", "stroke-width": 1.5 }));
-      const label = el("text", { x: x, y: axisY + 24, "text-anchor": "middle", "font-size": 12, class: "muted" });
-      label.textContent = i + "초";
-      ticks.appendChild(label);
-    }
-
-    seconds.forEach((second, i) => {
-      const events = [];
-      for (let n = 0; n < second.connected; n++) events.push(true);
-      for (let n = 0; n < second.disconnected; n++) events.push(false);
-      events.forEach((connected) => {
-        const offset = 10 + random() * (span - 20);
-        const x = left + span * i + offset;
-        const y = 34 + random() * 92;
-        const dot = connected
-          ? el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 4.5, fill: "#2D6CDF", class: "tl-dot" })
-          : el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 4.2, fill: "#fff", stroke: "#2D6CDF", "stroke-width": 1.6, class: "tl-dot" });
-        dot.style.setProperty("--d", ((x - left) / (right - left) * 2.4).toFixed(2) + "s");
-        dots.appendChild(dot);
-      });
-
-      const x = left + span * (i + 1);
-      const group = el("g", { class: "tl-write" });
-      group.style.setProperty("--d", ((i + 1) / seconds.length * 2.4 + 0.1).toFixed(2) + "s");
-      group.appendChild(el("line", { x1: x, y1: axisY + 30, x2: x, y2: 192, stroke: second.write ? "#C42B3F" : "#CBD3DE", "stroke-width": 1.5, "stroke-dasharray": "3 3" }));
-      const width = 100;
-      group.appendChild(el("rect", {
-        x: x - width / 2, y: 194, width: width, height: 28, rx: 6,
-        fill: second.write ? "#C42B3F" : "#fff",
-        stroke: second.write ? "#C42B3F" : "#CBD3DE", "stroke-width": 1.5,
-      }));
-      const text = el("text", { x: x, y: 213, "text-anchor": "middle", "font-size": 13, "font-weight": 500 });
-      text.textContent = second.write || "호출 없음";
-      text.style.fill = second.write ? "#fff" : "#5B6578";
-      group.appendChild(text);
-      writes.appendChild(group);
-    });
-
-    // 비교 그림: 왼쪽은 서버마다 명령 여러 개, 오른쪽은 서버마다 명령 하나
-    const fan = document.getElementById("fan-lines");
-    const servers = [84, 154, 230];
-    servers.forEach((y) => {
-      for (let n = 0; n < 9; n++) {
-        const startY = y - 14 + n * 3.5;
-        const endY = 137 + n * 4.2;
-        fan.appendChild(el("path", {
-          d: `M140 ${startY.toFixed(1)} C 255 ${startY.toFixed(1)}, 255 ${endY.toFixed(1)}, 368 ${endY.toFixed(1)}`,
-          fill: "none", stroke: "#C42B3F", "stroke-width": 1, opacity: 0.55,
-        }));
-      }
-      fan.appendChild(el("path", {
-        d: `M680 ${y} C 795 ${y}, 795 154, 908 154`,
-        fill: "none", stroke: "#C42B3F", "stroke-width": 1.8,
-      }));
-    });
-  })();
-</script>
 </body>
 </html>

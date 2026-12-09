@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 294" width="1040" height="294" role="img" aria-label="API: GET / 헬스 체크, WS /ws 는 1초마다 접속자 수를 받고 bye 를 보내면 닫힘, SSE /events 는 1초마다 접속자 수와 15초마다 heartbeat 를 받음" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Nanum Gothic',sans-serif">
+<title>API: GET / 헬스 체크, WS /ws 는 1초마다 접속자 수를 받고 bye 를 보내면 닫힘, SSE /events 는 1초마다 접속자 수와 15초마다 heartbeat 를 받음</title>
+<style>
+text { fill: #1B2230; }
+.m { fill: #5B6578; }
+.r { fill: #C42B3F; }
+.b { fill: #2D6CDF; }
+.w { fill: #FFFFFF; }
+.code { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+.halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 6px; stroke-linejoin: round; }
+.halo-panel { paint-order: stroke; stroke: #F7F9FB; stroke-width: 6px; stroke-linejoin: round; }
+</style>
+<defs>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1B2230"/></marker>
+<marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6578"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C42B3F"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2D6CDF"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="1039" height="293" rx="14" fill="#FFFFFF" stroke="#E2E7EE"/>
+<rect x="30" y="24" width="200" height="50" rx="10" fill="#E3ECFB" stroke="#2D6CDF" stroke-width="1.5"/>
+<text x="50" y="54.0" font-size="15" font-weight="900" text-anchor="start" class="b">GET</text>
+<text x="100" y="54.0" font-size="15" font-weight="700" text-anchor="start" class="code">/</text>
+<path d="M232 49.0 H274" fill="none" stroke="#5B6578" stroke-width="1.5" marker-end="url(#a-muted)"/>
+<rect x="280" y="32" width="48" height="26" rx="6" fill="#2D6CDF" stroke="#2D6CDF" stroke-width="1.5"/>
+<text x="304" y="50" font-size="12.5" font-weight="700" text-anchor="middle" class="w">받음</text>
+<text x="342" y="50" font-size="14" font-weight="500" text-anchor="start" class="code">healthy</text>
+<text x="1000" y="50" font-size="13" font-weight="400" text-anchor="end" class="m">헬스 체크</text>
+<rect x="30" y="88" width="200" height="84" rx="10" fill="#E3ECFB" stroke="#2D6CDF" stroke-width="1.5"/>
+<text x="50" y="135.0" font-size="15" font-weight="900" text-anchor="start" class="b">WS</text>
+<text x="100" y="135.0" font-size="15" font-weight="700" text-anchor="start" class="code">/ws</text>
+<path d="M232 130.0 H274" fill="none" stroke="#5B6578" stroke-width="1.5" marker-end="url(#a-muted)"/>
+<rect x="280" y="96" width="48" height="26" rx="6" fill="#2D6CDF" stroke="#2D6CDF" stroke-width="1.5"/>
+<text x="304" y="114" font-size="12.5" font-weight="700" text-anchor="middle" class="w">받음</text>
+<text x="342" y="114" font-size="14" font-weight="500" text-anchor="start" class="code">concurrentUserCount: N</text>
+<text x="1000" y="114" font-size="13" font-weight="400" text-anchor="end" class="m">1초마다</text>
+<rect x="280" y="130" width="48" height="26" rx="6" fill="#FFFFFF" stroke="#CBD3DE" stroke-width="1.5"/>
+<text x="304" y="148" font-size="12.5" font-weight="700" text-anchor="middle" class="m">보냄</text>
+<text x="342" y="148" font-size="14" font-weight="500" text-anchor="start" class="code">bye</text>
+<text x="1000" y="148" font-size="13" font-weight="400" text-anchor="end" class="m">정상 종료 코드로 닫힘</text>
+<rect x="30" y="186" width="200" height="84" rx="10" fill="#E3ECFB" stroke="#2D6CDF" stroke-width="1.5"/>
+<text x="50" y="233.0" font-size="15" font-weight="900" text-anchor="start" class="b">SSE</text>
+<text x="100" y="233.0" font-size="15" font-weight="700" text-anchor="start" class="code">/events</text>
+<path d="M232 228.0 H274" fill="none" stroke="#5B6578" stroke-width="1.5" marker-end="url(#a-muted)"/>
+<rect x="280" y="194" width="48" height="26" rx="6" fill="#2D6CDF" stroke="#2D6CDF" stroke-width="1.5"/>
+<text x="304" y="212" font-size="12.5" font-weight="700" text-anchor="middle" class="w">받음</text>
+<text x="342" y="212" font-size="14" font-weight="500" text-anchor="start" class="code">data: concurrentUserCount: N</text>
+<text x="1000" y="212" font-size="13" font-weight="400" text-anchor="end" class="m">1초마다</text>
+<rect x="280" y="228" width="48" height="26" rx="6" fill="#2D6CDF" stroke="#2D6CDF" stroke-width="1.5"/>
+<text x="304" y="246" font-size="12.5" font-weight="700" text-anchor="middle" class="w">받음</text>
+<text x="342" y="246" font-size="14" font-weight="500" text-anchor="start" class="code">data: heartbeat</text>
+<text x="1000" y="246" font-size="13" font-weight="400" text-anchor="end" class="m">15초마다</text>
+</svg>
